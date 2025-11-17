@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+COMMAND=${1:-help}
+STACK_DIR=$(dirname "$0")/../stack
+case "$COMMAND" in
+    help)
+        echo "BlackCat Monitoring Ops CLI"
+        echo "  ops stack:info      # description of dev stack"
+        ;;
+    stack:info)
+        cat <<INFO
+Dev stack contains Prometheus, Grafana, Loki, Tempo, ClickHouse.
+Compose file (todo) will live in stack/docker-compose.yml.
+INFO
+        ;;
+    *)
+        echo "Unknown command: $COMMAND" >&2
+        exit 1
+        ;;
+ esac
