@@ -1,8 +1,8 @@
 # BlackCat Monitoring – Roadmap
 
 ## Stage 1 – Dev Stack ✅
-- CLI `bin/ops` (stack info, TODO docker compose commands).
-- Document docker-compose stack skeleton.
+- CLI discovery via `blackcat-cli.json` + builtin `blackcat monitoring ...`.
+- Ship docker-compose dev stack skeleton (under `stack/`).
 
 ## Stage 2 – Helm/Terraform (planned)
 - Publish Helm chart + Terraform modules.
@@ -19,4 +19,3 @@
 - Ship AI-ready manifests/tutorials enabling GPT installers to compose blackcat-monitoring stacks autonomously.
 - Add self-healing + policy feedback loops leveraging blackcat-agent, blackcat-governance, and marketplace signals.
 - Feed anonymized adoption data to blackcat-usage and reward contributors via blackcat-payout.
-

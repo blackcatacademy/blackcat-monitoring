@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "component": {
+    "id": "blackcat-monitoring",
+    "name": "BlackCat Monitoring",
+    "description": "Ops/monitoring assets (Terraform, Kubernetes manifests, Prometheus rules, dashboards, dev stacks).",
+    "homepage": "https://github.com/blackcatacademy/blackcat-monitoring",
+    "composer_package": "blackcatacademy/blackcat-monitoring"
+  },
+  "cli": {
+    "entrypoints": [
+      {
+        "id": "monitoring",
+        "command": "monitoring",
+        "summary": "Monitoring stack tooling (dev stack, manifests, runbook helpers).",
+        "type": "builtin"
+      }
+    ]
+  }
+}
+

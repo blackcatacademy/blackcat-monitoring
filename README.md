@@ -1,18 +1,24 @@
-# BlackCat Monitoring (Ops)
+# BlackCat Monitoring
 
-Repo pro provozní skripty, docker-compose stacky, Terraform/Helm templaty a runbooky pro Production monitoring. Staví na `blackcat-observability`, `blackcat-analytics`, `blackcat-security`, `blackcat-governance`.
+Ops/monitoring assets for the BlackCat ecosystem: Terraform/Kubernetes manifests, Prometheus rules, Grafana dashboards, and dev stacks.
 
-Obsahovat bude:
-- docker compose stack (Prometheus, Grafana, Loki, Tempo, ClickHouse)
-- Helm chart pro Kubernetes
-- Runbooky (`docs/runbooks/*.md`) + CLI (`bc ops ...`)
-- alert templates a incident response playbooky (navázané na governance)
+This repo is intentionally **optional**. Runtime repos should not ship ops tooling directly; `blackcat-cli` is the single source of truth for CLI behavior.
+
+## Layout
+
+- `infra/` – Terraform modules for provisioning monitoring stack components.
+- `k8s/` – Raw Kubernetes manifests (Grafana provisioning, PrometheusRule alerts).
+- `monitoring/` – Prometheus/Alertmanager configs (bench SLO rules, routing templates).
+- `provisioning/` – Grafana dashboards and other bootstrap assets.
+- `stack/` – Local dev stack definitions (Docker Compose).
 
 ## CLI
 
-```bash
-php bin/ops help
-php bin/ops stack:info
-```
+`blackcat-monitoring` exposes a `blackcat-cli` manifest (`blackcat-cli.json`) and relies on the builtin command:
 
-CLI je zatím jednoduchý skeleton, který popisuje plánovaný stack. V budoucnu spustí docker-compose/Helm deployment.
+```bash
+blackcat monitoring stack info
+blackcat monitoring stack up --pull
+blackcat monitoring stack status
+blackcat monitoring stack down
+```
