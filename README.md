@@ -21,4 +21,20 @@ blackcat monitoring stack info
 blackcat monitoring stack up --pull
 blackcat monitoring stack status
 blackcat monitoring stack down
+
+# Kubernetes manifests
+blackcat monitoring k8s list
+blackcat monitoring k8s validate
+blackcat monitoring k8s diff --namespace=observability
+blackcat monitoring k8s apply --namespace=observability
+
+# Terraform helper (runs inside infra/terraform)
+blackcat monitoring infra info
+blackcat monitoring infra init
+blackcat monitoring infra plan
+blackcat monitoring infra apply --auto-approve
+
+# Grafana dashboards
+blackcat monitoring provisioning list
+blackcat monitoring provisioning print bench.json > bench.json
 ```
