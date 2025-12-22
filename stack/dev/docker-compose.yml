@@ -17,6 +17,19 @@ services:
     depends_on:
       - loki
 
+  bench-exporter:
+    image: php:8.3-cli
+    command: php -S 0.0.0.0:9464 /bench/Bench-PrometheusServer.php
+    environment:
+      - CSV_GLOB=/bench/results/*.csv
+      - DB=dev
+      - MODE=select
+      - TABLE=bench_items
+    volumes:
+      - ../../bench:/bench:ro
+    ports:
+      - "9464:9464"
+
   prometheus:
     image: prom/prometheus:v2.50.0
     command: --config.file=/etc/prometheus/prometheus.yml --web.enable-lifecycle
@@ -25,6 +38,9 @@ services:
       - ../../monitoring/bench_alerts.yml:/etc/prometheus/bench_alerts.yml:ro
     ports:
       - "9090:9090"
+    depends_on:
+      - bench-exporter
+      - observability-exporter
 
   grafana:
     image: grafana/grafana:10.4.2
@@ -40,3 +56,15 @@ services:
     depends_on:
       - loki
       - prometheus
+
+  observability-exporter:
+    image: php:8.3-cli
+    command: php -S 0.0.0.0:9465 /srv/observability-exporter.php
+    environment:
+      - OBS_STORAGE_DIR=/var/log/blackcat/observability
+    volumes:
+      - ../../logs:/var/log/blackcat
+      - ./observability-exporter.php:/srv/observability-exporter.php:ro
+      - ../../../blackcat-observability/src:/opt/blackcat-observability/src:ro
+    ports:
+      - "9465:9465"

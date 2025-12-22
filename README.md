@@ -11,6 +11,7 @@ This repo is intentionally **optional**. Runtime repos should not ship ops tooli
 - `monitoring/` – Prometheus/Alertmanager configs (bench SLO rules, routing templates).
 - `provisioning/` – Grafana dashboards and other bootstrap assets.
 - `stack/` – Local dev stack definitions (Docker Compose).
+- `bench/` – Benchmark helpers (workers/plots) + Prometheus exporter for CSV results.
 
 ## CLI
 

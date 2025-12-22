@@ -1,6 +1,10 @@
 logs/
 
+bench/results/
+bench/plots/
+!bench/results/.gitkeep
+!bench/plots/.gitkeep
+
 infra/terraform/.terraform/
 infra/terraform/*.tfstate
 infra/terraform/*.tfstate.*
-

@@ -12,6 +12,12 @@ scrape_configs:
 
   - job_name: blackcat-bench
     static_configs:
-      - targets: ['host.docker.internal:9464']
+      - targets: ['bench-exporter:9464']
+        labels:
+          env: dev
+
+  - job_name: blackcat-observability
+    static_configs:
+      - targets: ['observability-exporter:9465']
         labels:
           env: dev
