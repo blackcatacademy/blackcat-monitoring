@@ -1,0 +1,6 @@
+{
+  "observability": {
+    "service": "blackcat-app",
+    "storage_dir": "/var/log/blackcat/observability"
+  }
+}

@@ -59,12 +59,19 @@ services:
 
   observability-exporter:
     image: php:8.3-cli
-    command: php -S 0.0.0.0:9465 /srv/observability-exporter.php
-    environment:
-      - OBS_STORAGE_DIR=/var/log/blackcat/observability
+    command:
+      - sh
+      - -lc
+      - >-
+        mkdir -p /etc/blackcat
+        && cp /srv/blackcat-config.json /etc/blackcat/config.runtime.json
+        && chmod 0600 /etc/blackcat/config.runtime.json
+        && php -S 0.0.0.0:9465 /srv/observability-exporter.php
     volumes:
       - ../../logs:/var/log/blackcat
+      - ./blackcat-config.json:/srv/blackcat-config.json:ro
       - ./observability-exporter.php:/srv/observability-exporter.php:ro
       - ../../../blackcat-observability/src:/opt/blackcat-observability/src:ro
+      - ../../../blackcat-config/src:/opt/blackcat-config/src:ro
     ports:
       - "9465:9465"
