@@ -16,6 +16,8 @@ services:
       - ../../logs:/var/log/blackcat:ro
     depends_on:
       - loki
+    ports:
+      - "9080:9080"
 
   bench-exporter:
     image: php:8.3-cli

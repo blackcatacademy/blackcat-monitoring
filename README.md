@@ -23,6 +23,9 @@ blackcat monitoring stack up --pull
 blackcat monitoring stack status
 blackcat monitoring stack down
 
+# doctor checks (runtime config + stack endpoints when reachable)
+blackcat verify
+
 # Kubernetes manifests
 blackcat monitoring k8s list
 blackcat monitoring k8s validate
