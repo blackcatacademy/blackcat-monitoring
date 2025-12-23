@@ -3,12 +3,20 @@
 ## Stage 1 – Dev Stack ✅
 - CLI discovery via `blackcat-cli.json` + builtin `blackcat monitoring ...`.
 - Ship docker-compose dev stack skeleton (under `stack/`).
+- Add operator readiness checks (via `blackcat doctor` / `blackcat monitoring doctor`):
+  - Grafana/Loki endpoints respond, health checks pass.
+  - promtail is scraping expected targets.
+  - exporters `/metrics` endpoints are reachable and non-empty.
 
 ## Stage 2 – Helm/Terraform (planned)
 - Publish Helm chart + Terraform modules.
 
 ## Stage 3 – Runbooks & Alerts
 - Runbook templates, alert routing tied to governance/security.
+- Trust-kernel dashboards/alerts (optional module):
+  - RPC quorum health and latency,
+  - last attestation age vs `max_stale_sec`,
+  - safe-mode / paused state events.
 
 ## Stage 4 – Cross-Ecosystem Automation
 - Wire blackcat-monitoring services into installer/orchestrator pipelines for push-button deployments.
