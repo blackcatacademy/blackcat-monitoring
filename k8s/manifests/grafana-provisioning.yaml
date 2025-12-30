@@ -78,3 +78,69 @@ data:
       },
       "overwrite": false
     }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboards-trust-kernel
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+  trust-kernel.json: |
+    {
+      "dashboard": {
+        "uid": "blackcat-trust-kernel",
+        "title": "BlackCat TrustKernel",
+        "timezone": "utc",
+        "schemaVersion": 39,
+        "version": 1,
+        "tags": ["blackcat", "trust-kernel", "security"],
+        "refresh": "10s",
+        "panels": [
+          {
+            "type": "stat",
+            "title": "Trusted Now",
+            "gridPos": { "h": 6, "w": 4, "x": 0, "y": 0 },
+            "targets": [{ "expr": "blackcat_trust_trusted_now", "refId": "A" }]
+          },
+          {
+            "type": "stat",
+            "title": "Read Allowed",
+            "gridPos": { "h": 6, "w": 4, "x": 4, "y": 0 },
+            "targets": [{ "expr": "blackcat_trust_read_allowed", "refId": "A" }]
+          },
+          {
+            "type": "stat",
+            "title": "Write Allowed",
+            "gridPos": { "h": 6, "w": 4, "x": 8, "y": 0 },
+            "targets": [{ "expr": "blackcat_trust_write_allowed", "refId": "A" }]
+          },
+          {
+            "type": "stat",
+            "title": "RPC Quorum OK",
+            "gridPos": { "h": 6, "w": 4, "x": 12, "y": 0 },
+            "targets": [{ "expr": "blackcat_trust_rpc_ok_now", "refId": "A" }]
+          },
+          {
+            "type": "stat",
+            "title": "Paused",
+            "gridPos": { "h": 6, "w": 4, "x": 16, "y": 0 },
+            "targets": [{ "expr": "blackcat_trust_paused", "refId": "A" }]
+          },
+          {
+            "type": "timeseries",
+            "title": "Last OK Age (sec)",
+            "gridPos": { "h": 8, "w": 12, "x": 0, "y": 6 },
+            "targets": [{ "expr": "blackcat_trust_last_ok_age_sec", "refId": "A" }]
+          },
+          {
+            "type": "timeseries",
+            "title": "Tx Outbox Pending",
+            "gridPos": { "h": 8, "w": 12, "x": 12, "y": 6 },
+            "targets": [{ "expr": "blackcat_trust_tx_outbox_pending", "refId": "A" }]
+          }
+        ]
+      },
+      "overwrite": false
+    }

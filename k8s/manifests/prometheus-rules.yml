@@ -32,3 +32,40 @@ spec:
       annotations:
         summary: "Bench no traffic (15m)"
         description: "No operations observed"
+  - name: trust-kernel
+    rules:
+    - alert: BlackCatTrustKernelNotConfigured
+      expr: blackcat_trust_configured == 0
+      for: 5m
+      labels: { severity: warning, team: security }
+      annotations:
+        summary: "TrustKernel is not configured"
+        description: "No trust.web3 runtime config detected. TrustKernel checks are disabled."
+    - alert: BlackCatTrustKernelUntrusted
+      expr: blackcat_trust_configured == 1 and blackcat_trust_trusted_now == 0
+      for: 30s
+      labels: { severity: critical, team: security }
+      annotations:
+        summary: "TrustKernel reports untrusted state"
+        description: "trusted_now=false (paused/RPC/quorum/policy/attestation mismatch). Writes should be blocked in strict mode."
+    - alert: BlackCatTrustKernelRpcQuorumDown
+      expr: blackcat_trust_configured == 1 and blackcat_trust_rpc_ok_now == 0
+      for: 30s
+      labels: { severity: critical, team: security }
+      annotations:
+        summary: "TrustKernel RPC quorum is not OK"
+        description: "rpc_ok_now=false. Verify RPC endpoints + quorum configuration."
+    - alert: BlackCatTrustKernelStale
+      expr: blackcat_trust_configured == 1 and blackcat_trust_last_ok_at > 0 and (time() - blackcat_trust_last_ok_at) > blackcat_trust_max_stale_sec
+      for: 30s
+      labels: { severity: critical, team: security }
+      annotations:
+        summary: "TrustKernel is stale"
+        description: "Last OK state is older than max_stale_sec; strict mode should fail closed."
+    - alert: BlackCatTrustTxOutboxBacklog
+      expr: blackcat_trust_tx_outbox_pending{prefix="all"} > 0
+      for: 5m
+      labels: { severity: warning, team: security }
+      annotations:
+        summary: "Tx outbox backlog"
+        description: "There are queued tx/sig intents in tx_outbox_dir for more than 5 minutes (relayer may be down)."
