@@ -38,11 +38,13 @@ services:
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ../../monitoring/bench_alerts.yml:/etc/prometheus/bench_alerts.yml:ro
+      - ../../monitoring/trust_alerts.yml:/etc/prometheus/trust_alerts.yml:ro
     ports:
       - "9090:9090"
     depends_on:
       - bench-exporter
       - observability-exporter
+      - trust-exporter
 
   grafana:
     image: grafana/grafana:10.4.2
@@ -52,7 +54,7 @@ services:
       - GF_FEATURE_TOGGLES_ENABLE=expressions
     volumes:
       - ./grafana-provisioning:/etc/grafana/provisioning:ro
-      - ../../provisioning/grafana/dashboards/bench.json:/var/lib/grafana/dashboards/blackcat-bench.json:ro
+      - ../../provisioning/grafana/dashboards:/var/lib/grafana/dashboards:ro
     ports:
       - "3000:3000"
     depends_on:
@@ -77,3 +79,22 @@ services:
       - ../../../blackcat-config/src:/opt/blackcat-config/src:ro
     ports:
       - "9465:9465"
+
+  trust-exporter:
+    image: php:8.3-cli
+    command:
+      - sh
+      - -lc
+      - >-
+        mkdir -p /etc/blackcat
+        && cp /srv/blackcat-config.json /etc/blackcat/config.runtime.json
+        && chmod 0600 /etc/blackcat/config.runtime.json
+        && php -S 0.0.0.0:9466 /srv/trust-exporter.php
+    volumes:
+      - ../../logs:/var/log/blackcat
+      - ./blackcat-config.json:/srv/blackcat-config.json:ro
+      - ./trust-exporter.php:/srv/trust-exporter.php:ro
+      - ../../../blackcat-config/src:/opt/blackcat-config/src:ro
+      - ../../../blackcat-core:/opt/blackcat-core:ro
+    ports:
+      - "9466:9466"

@@ -13,6 +13,15 @@ This repo is intentionally **optional**. Runtime repos should not ship ops tooli
 - `stack/` – Local dev stack definitions (Docker Compose).
 - `bench/` – Benchmark helpers (workers/plots) + Prometheus exporter for CSV results.
 
+## TrustKernel visibility
+
+When a runtime config includes `trust.web3`, the dev stack can also expose TrustKernel health via `trust-exporter`:
+- strict/warn enforcement (derived from on-chain policy hash),
+- `trusted_now` / `read_allowed` / `write_allowed`,
+- RPC quorum health,
+- tx-outbox backlog (relayer queue),
+- audit-chain head freshness (when configured).
+
 ## CLI
 
 `blackcat-monitoring` exposes a `blackcat-cli` manifest (`blackcat-cli.json`) and relies on the builtin command:

@@ -13,10 +13,10 @@
 
 ## Stage 3 – Runbooks & Alerts
 - Runbook templates, alert routing tied to governance/security.
-- Trust-kernel dashboards/alerts (optional module):
-  - RPC quorum health and latency,
-  - last attestation age vs `max_stale_sec`,
-  - safe-mode / paused state events.
+- Trust-kernel dashboards/alerts:
+  - `stack/dev/trust-exporter.php` + Prometheus scrape job,
+  - `provisioning/grafana/dashboards/trust-kernel.json`,
+  - `monitoring/trust_alerts.yml` (configured/untrusted/stale, RPC quorum, tx-outbox backlog).
 
 ## Stage 4 – Cross-Ecosystem Automation
 - Wire blackcat-monitoring services into installer/orchestrator pipelines for push-button deployments.

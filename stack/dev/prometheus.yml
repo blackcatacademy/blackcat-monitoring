@@ -4,6 +4,7 @@ global:
 
 rule_files:
   - /etc/prometheus/bench_alerts.yml
+  - /etc/prometheus/trust_alerts.yml
 
 scrape_configs:
   - job_name: prometheus
@@ -19,5 +20,11 @@ scrape_configs:
   - job_name: blackcat-observability
     static_configs:
       - targets: ['observability-exporter:9465']
+        labels:
+          env: dev
+
+  - job_name: blackcat-trust-kernel
+    static_configs:
+      - targets: ['trust-exporter:9466']
         labels:
           env: dev

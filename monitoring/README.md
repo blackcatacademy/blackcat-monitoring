@@ -5,6 +5,7 @@ Prometheus/Alertmanager stack without the Terraform/Kubernetes layers.
 
 - `bench_alerts.yml` – vanilla Prometheus rule file for bench SLOs (error rate,
   p95 latency, and traffic heartbeat).
+- `trust_alerts.yml` – TrustKernel alerts (configured/untrusted/stale, RPC quorum, tx-outbox backlog).
 - `alertmanager.yml` – reference configuration that routes alerts to Slack
   channels or the data-team mailbox with sane grouping defaults.
 
